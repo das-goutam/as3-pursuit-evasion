@@ -15,6 +15,7 @@ $PY scripts/fig_stackelberg_trajectories.py
 $PY scripts/payoff_sweep.py
 $PY scripts/fig_payoff_comparison.py
 $PY scripts/delayed_capture_counterexample.py
+$PY scripts/make_readme_media.py
 if [[ "${1:-}" == "--study" ]]; then
     $PY scripts/delayed_capture_study.py
 fi
