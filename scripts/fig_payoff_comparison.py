@@ -25,7 +25,7 @@ def build_figure(d):
     use_paper_style(10)
     fig, ax = plt.subplots(figsize=(4.4, 3.4))
     ax.plot(d["x_E2"], d["V_FA"], ls="--", color=P1_COLOR, lw=1.5,
-            label=r"Fixed-assignment value $V_{\mathrm{FA}}(\mathbf{z}_0)$")
+            label=r"Fixed-assignment value $V_{\mathrm{FA}}$")
     ax.plot(d["x_E2"], d["joint_closed_loop"], "-o", ms=5.5, mfc="none", mew=1.2, color=P1_COLOR,
             lw=1.5, label="Joint assignment-following closed loop")
     ax.plot(d["x_E2"], d["stackelberg_vs_ias"], "-^", ms=5.5, mfc="none", mew=1.2, color=E1_COLOR,

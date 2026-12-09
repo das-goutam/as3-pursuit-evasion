@@ -33,9 +33,9 @@ fixed-assignment value, i.e., $\Delta_S = d_{11} + d_{22} - d_{12} - d_{21} = 0$
 | Result | Value |
 |---|---|
 | Value under the IAS from AS3 ($x_{E_2} = 2$) | rises from $V_\mathrm{FA} = 3.3461$ to $4.1492$ |
-| Stackelberg bound at the same state | $V_\mathrm{S} = 3.9408$ |
+| Stackelberg bound at the same state | $`V_\mathrm{S}(\mathbf{z}_0) = 3.9408`$ |
 | Closed-form sliding rate versus simulation | mean relative error of $0.32\%$ |
-| Delayed capture above $V_\mathrm{S}$ | $3$ of $200$ random configurations |
+| Delayed capture above $`V_\mathrm{S}(\mathbf{z}_0)`$ | $3$ of $200$ random configurations |
 
 ## Quick start
 
@@ -218,7 +218,7 @@ is less than $0.1\%$ once $dt \le 5\times10^{-4}$.
 $`\mathbf{x}_{E_2} = [x_{E_2}, 5]^\top`$, $`\mathbf{x}_{P_1} = [0, 0]^\top`$, and
 $`\mathbf{x}_{P_2} = [4, 0]^\top`$, the sweep over $x_{E_2}$ gives the following payoffs.
 
-| $x_{E_2}$ | $V_\mathrm{FA}$ | Joint closed loop | Stackelberg vs. IAS | $V_\mathrm{S}$ |
+| $x_{E_2}$ | $V_\mathrm{FA}$ | Joint closed loop | Stackelberg vs. IAS | $`V_\mathrm{S}(\mathbf{z}_0)`$ |
 |:---:|:---:|:---:|:---:|:---:|
 | 2.0 | 3.3461 | 4.1492 | 3.8510 | 3.9408 |
 | 2.2 | 3.4436 | 4.1415 | 3.8566 | 3.9363 |
@@ -235,18 +235,18 @@ $`\mathbf{x}_{P_2} = [4, 0]^\top`$, the sweep over $x_{E_2}$ gives the following
 **Trajectories (Figs. 8 and 9).** For $x_{E_2} = 2$, the IAS switches the assignment 6519
 times before $P_2$ captures $E_1$ at $t_1 = 2.6934$, and the payoff is $4.1492$. Under the
 Stackelberg evader strategy, $`\boldsymbol{\phi}^* = (-\pi/2, -\pi/2)`$ and
-$V_\mathrm{S} = 3.9408$, and $P_2$ intercepts $E_1$ at $y = 1.3219$ at $t_1 = 2.3974$.
+$`V_\mathrm{S}(\mathbf{z}_0) = 3.9408`$, and $P_2$ intercepts $E_1$ at $y = 1.3219$ at $t_1 = 2.3974$.
 
 **Delayed-capture counterexample (supplementary material).** The headings
 $`\boldsymbol{\phi}^* = (-1.14625, -2.25770)`$ give
-$`V_{\mathrm{S},a} = V_{\mathrm{S},b} = V_\mathrm{S} = 0.3572`$. Under assignment $a$, the
+$`V_{\mathrm{S},a}(\mathbf{z}_0, \boldsymbol{\phi}^*) = V_{\mathrm{S},b}(\mathbf{z}_0, \boldsymbol{\phi}^*) = V_\mathrm{S}(\mathbf{z}_0) = 0.3572`$. Under assignment $a$, the
 capture times are $`t_1^{(1)} = 5.0114`$ and $`t_1^{(2)} = 4.3970`$. If $P_2$ delays the
 capture of $E_2$ until $t = 5.0114$, then
 $`\Vert\mathbf{x}_{E_2}(t) - \mathbf{x}_{P_2}(0)\Vert = 4.0183 < 5.0114`$, and the payoff is
 $-2.2657 + 2.6706 = 0.4049$.
 
 **Random study (supplementary material).** Out of 202 sampled configurations, 200 satisfy
-the minimum separation of $0.5$. Delayed capture gives a payoff above $V_\mathrm{S}$ in
+the minimum separation of $0.5$. Delayed capture gives a payoff above $`V_\mathrm{S}(\mathbf{z}_0)`$ in
 three of them, with differences of $0.039$, $0.048$, and $0.061$, and the two assignments
 give the same value at $`\boldsymbol{\phi}^*`$ in all three cases.
 
