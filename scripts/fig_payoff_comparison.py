@@ -40,10 +40,12 @@ def build_figure(d):
     ax.yaxis.set_major_locator(MultipleLocator(0.2))
     ax.legend(loc="upper right", fontsize=8.5, frameon=True, edgecolor="k", fancybox=False,
               borderpad=0.4, labelspacing=0.3)
-    info = "\n".join([r"$\mathbf{x}_{E_1} = [2,\,3]^\top$, $\mathbf{x}_{E_2} = [x_{E_2},\,5]^\top$",
-                      r"$\mathbf{x}_{P_1} = [0,\,0]^\top$, $\mathbf{x}_{P_2} = [4,\,0]^\top$",
-                      r"$x_{E_2} \in [2.0,\,5.0]$"])
+    info = "\n".join([r"$\mathbf{x}_{E_1} = [2,\,3]^\top$",
+                      r"$\mathbf{x}_{E_2} = [x_{E_2},\,5]^\top,\ x_{E_2} \in [2.0,\,5.0]$",
+                      r"$\mathbf{x}_{P_1} = [0,\,0]^\top$",
+                      r"$\mathbf{x}_{P_2} = [4,\,0]^\top$"])
     ax.text(0.97, 0.05, info, transform=ax.transAxes, fontsize=8.5, va="bottom", ha="right",
+            multialignment="left", linespacing=1.4,
             bbox=dict(boxstyle="square,pad=0.4", facecolor="white", edgecolor="k", lw=0.8))
     return fig
 
