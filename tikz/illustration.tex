@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1.2, transform shape] \scriptsize
+    \coordinate (T) at (0,0.25);
+    \coordinate (P1) at (-1,1);
+    \coordinate (P2) at (1,1);
+    \coordinate (E1) at (0,2);
+    \coordinate (E2) at (0,3);
+    
+    % Draw axes first with labels
+    \draw[-Latex, solid] (-2,0.5) -- (2,0.5) node[right] {$x$};
+    \draw[-Latex, solid] (-2,0.5) -- (-2,3.5) node[above] {$y$};
+    
+    % Then clip for the rest
+    \clip (-2.1,0.4) rectangle ++(4.2,3.1);
+    
+    \draw[-Stealth,red!70,line width=1pt] (E1) -- (-0.2500,1.5670);
+    \draw[-Stealth,red!70,line width=1pt] (E2) -- (0.2500,2.5670);
+    \draw[-Stealth,blue!70,line width=1pt] (P1) -- (-0.6464,1.3536);
+    \draw[-Stealth,blue!70,line width=1pt] (P2) -- (0.6464,1.3536);
+    
+    \fill[blue!70] (P1) circle (2pt) node[below,black] {$P_1$};
+    \fill[blue!70] (P2) circle (2pt) node[below,black] {$P_2$};
+    \fill[red!70] (E1) circle (2pt) node[above,black] {$E_1$};
+    \fill[red!70] (E2) circle (2pt) node[above,black] {$E_2$};
+    
+\end{tikzpicture}

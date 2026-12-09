@@ -98,40 +98,67 @@ the payoff is 3.8510.
 
 ## Figure gallery
 
-Each image links to its PDF, which has the same file name as in the manuscript, so that
-it can replace the corresponding file directly.
+The gallery shows all figures of the paper, and each image links to its PDF. The PDF files in
+`figures/generated/` have the same file names as in the manuscript, so that they can replace
+the corresponding files directly.
 
 <table>
 <tr>
-<td align="center" width="33%">
+<td align="center" colspan="3">
+<a href="figures/tikz/illustration.pdf"><img src="docs/images/illustration.png" width="260" alt="Fig. 1"></a><br>
+<b>Fig. 1</b><br>Two-pursuer two-evader game<br>
+<sub><a href="tikz/illustration.tex"><code>illustration.tex</code></a></sub>
+</td>
+<td align="center" colspan="3">
 <a href="figures/generated/as3_config1.pdf"><img src="docs/images/as3_config1.png" width="250" alt="Fig. 2"></a><br>
 <b>Fig. 2</b><br>Projection of AS3<br>
 <sub><a href="scripts/fig_as3_projection.py"><code>fig_as3_projection.py</code></a></sub>
 </td>
-<td align="center" width="33%">
+</tr>
+<tr>
+<td align="center" colspan="6">
+<a href="figures/tikz/as3_types.pdf"><img src="docs/images/as3_types.png" width="780" alt="Fig. 3"></a><br>
+<b>Fig. 3</b><br>Three types of AS3<br>
+<sub><a href="tikz/transition.tex"><code>transition.tex</code></a> <a href="tikz/repulsive.tex"><code>repulsive.tex</code></a> <a href="tikz/attractive.tex"><code>attractive.tex</code></a></sub>
+</td>
+</tr>
+<tr>
+<td align="center" colspan="2">
 <a href="figures/generated/as3_flowfield.pdf"><img src="docs/images/as3_flowfield.png" width="280" alt="Fig. 4"></a><br>
 <b>Fig. 4</b><br>Local classification of AS3<br>
 <sub><a href="scripts/fig_as3_flowfield.py"><code>fig_as3_flowfield.py</code></a></sub>
 </td>
-<td align="center" width="33%">
+<td align="center" colspan="2">
 <a href="figures/generated/guaranteed_loss_geometry.pdf"><img src="docs/images/guaranteed_loss_geometry.png" width="250" alt="Fig. 5"></a><br>
 <b>Fig. 5</b><br>Angular condition for an inverse-T configuration<br>
 <sub><a href="scripts/fig_guaranteed_loss_geometry.py"><code>fig_guaranteed_loss_geometry.py</code></a></sub>
 </td>
+<td align="center" colspan="2">
+<a href="figures/tikz/phase1.pdf"><img src="docs/images/phase1.png" width="260" alt="Fig. 6"></a><br>
+<b>Fig. 6</b><br>Phase-I configuration of P<sub>1</sub> and E<sub>1</sub><br>
+<sub><a href="tikz/phase1.tex"><code>phase1.tex</code></a></sub>
+</td>
 </tr>
 <tr>
-<td align="center" width="33%">
+<td align="center" colspan="2">
+<a href="figures/tikz/phase2.pdf"><img src="docs/images/phase2.png" width="250" alt="Fig. 7"></a><br>
+<b>Fig. 7</b><br>Phase-I configuration of P<sub>2</sub> and E<sub>2</sub><br>
+<sub><a href="tikz/phase2.tex"><code>phase2.tex</code></a></sub>
+</td>
+<td align="center" colspan="2">
 <a href="figures/generated/2v2_ias_as3.pdf"><img src="docs/images/2v2_ias_as3.png" width="220" alt="Fig. 8"></a><br>
 <b>Fig. 8</b><br>Trajectories under the IAS<br>
 <sub><a href="scripts/fig_ias_trajectories.py"><code>fig_ias_trajectories.py</code></a></sub>
 </td>
-<td align="center" width="33%">
+<td align="center" colspan="2">
 <a href="figures/generated/2v2_stackelberg_as3.pdf"><img src="docs/images/2v2_stackelberg_as3.png" width="220" alt="Fig. 9"></a><br>
 <b>Fig. 9</b><br>Trajectories under the Stackelberg evader strategy<br>
 <sub><a href="scripts/fig_stackelberg_trajectories.py"><code>fig_stackelberg_trajectories.py</code></a></sub>
 </td>
-<td align="center" width="33%">
-<a href="figures/generated/Comparison_Updated.pdf"><img src="docs/images/Comparison_Updated.png" width="280" alt="Fig. 10"></a><br>
+</tr>
+<tr>
+<td align="center" colspan="6">
+<a href="figures/generated/Comparison_Updated.pdf"><img src="docs/images/Comparison_Updated.png" width="400" alt="Fig. 10"></a><br>
 <b>Fig. 10</b><br>Payoff comparison<br>
 <sub><a href="scripts/payoff_sweep.py"><code>payoff_sweep.py</code></a> and <a href="scripts/fig_payoff_comparison.py"><code>fig_payoff_comparison.py</code></a></sub>
 </td>
@@ -144,7 +171,8 @@ it can replace the corresponding file directly.
 > show the same content as the manuscript figures, but their layout, labels, and insets
 > differ in detail since they are redrawn. All text is set in Computer Modern and embedded
 > as TrueType fonts, so the PDF files contain no Type 3 fonts. Figs. 1, 3, 6, and 7 are
-> schematics drawn in TikZ and are not part of this repository.
+> drawn in TikZ. Their sources are in `tikz/`, and `tikz/build.sh` compiles them into
+> `figures/tikz/`, which needs `pdflatex` with TikZ and pgfplots, and `pdftoppm`.
 
 ## Equations used in the code
 
@@ -177,6 +205,7 @@ the functions that implement them. Equation numbers follow the current manuscrip
 
 | Paper item | Script | Output | Time |
 |---|---|---|---|
+| Figs. 1, 3, 6, 7, TikZ schematics | [`tikz/build.sh`](tikz/build.sh) | `figures/tikz/*.pdf` | 5 s |
 | Fig. 2, projection of AS3 | [`fig_as3_projection.py`](scripts/fig_as3_projection.py) | `figures/generated/as3_config1.pdf` | 1 s |
 | Fig. 4, local classification of AS3 | [`fig_as3_flowfield.py`](scripts/fig_as3_flowfield.py) | `figures/generated/as3_flowfield.pdf` | 1 s |
 | Fig. 5, angular condition | [`fig_guaranteed_loss_geometry.py`](scripts/fig_guaranteed_loss_geometry.py) | `figures/generated/guaranteed_loss_geometry.pdf` | 1 s |
@@ -305,6 +334,8 @@ scripts/             one script per figure or numerical result, and the README i
 data/                simulation outputs
 figures/paper/       figure files used in the manuscript
 figures/generated/   figure files written by the scripts
+figures/tikz/        TikZ figures compiled by tikz/build.sh
+tikz/                TikZ sources of Figs. 1, 3, 6, and 7, and tikz/build.sh
 docs/images/         images of this README
 tests/               consistency checks of the model
 run_all.sh           regenerates all figures, data files, and README images

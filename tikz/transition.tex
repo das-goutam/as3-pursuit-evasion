@@ -1,0 +1,51 @@
+\begin{tikzpicture}[scale=1, transform shape]
+    \begin{axis}[
+        hide axis,
+        axis equal image,
+        width=6cm,
+        height=6cm,
+        domain=0:6,
+        samples=100,
+        clip=false
+    ]
+
+    % Define the boundary curve
+    \addplot[name path=curve, very thick, black] {0.5*sin(deg(x))+3};
+    
+    % Define top and bottom boundaries for filling
+    \addplot[name path=top, draw=none] {5.5};
+    \addplot[name path=bottom, draw=none] {0.5};
+    
+    % Fill top region red
+    \addplot[red!20] fill between[of=curve and top];
+    
+    % Fill bottom region green
+    \addplot[blue!20] fill between[of=bottom and curve];
+    
+    % Region labels
+    \node at (axis cs:4.5,4.75) {\large $\mathcal{D}_a$};
+    \node at (axis cs:1.5,1.25) {\large $\mathcal{D}_b$};
+    
+    % Arrows in top region (D1)
+    
+    \foreach \x in {0.5, 1.5, 2.5, 3.5, 4.5, 5.5} {
+        \addplot[-Stealth, thick, red] coordinates {({\x-0.3},{0.5*sin(deg(\x))+4}) (\x,{0.5*sin(deg(\x))+4.5})};
+    }
+
+    \foreach \x in {0.5, 1.5, 2.5, 3.5, 4.5, 5.5} {
+        \addplot[-Stealth, thick, red] coordinates {({\x},{0.5*sin(deg(\x))+3}) (\x+0.3,{0.5*sin(deg(\x))+3.5})};
+    }
+    
+    % Arrows in bottom region (D2)
+    \foreach \x in {0.5, 1.5, 2.5, 3.5, 4.5, 5.5} {
+        \addplot[-Stealth, thick, blue] coordinates {(\x,{0.5*sin(deg(\x))+3}) ({\x-0.3},{0.5*sin(deg(\x))+3.5})};
+    }
+
+    \foreach \x in {0.5, 1.5, 2.5, 3.5, 4.5, 5.5} {
+        \addplot[-Stealth, thick, blue] coordinates {(\x,{0.5*sin(deg(\x))+1.5}) ({\x-0.3},{0.5*sin(deg(\x))+2})};
+    }
+    
+    \node[black] at (axis cs:3,2.6) {\large $\mc{S}$};
+    
+    \end{axis}
+\end{tikzpicture}

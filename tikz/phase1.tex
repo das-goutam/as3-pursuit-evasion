@@ -1,0 +1,48 @@
+\begin{tikzpicture}
+
+    \tikzset{
+    apolcircle/.style={draw=black},
+    arrowblue/.style={-Stealth, line width=1pt, blue!70},
+    arrowred/.style={-Stealth, line width=1pt, red!70},
+    Pdot/.style={circle, inner sep=2pt, draw=blue!70, fill=blue!70},
+    Edot/.style={circle, inner sep=2pt, draw=red!70, fill=red!70},
+    Bstar/.style={star, inner sep=1.5pt, star points=5, star point ratio=2.5, minimum size=2pt, draw=black, fill=yellow!85},
+    }
+    \begin{scope}
+        \clip (-1,-1) rectangle (4,2.5);
+    
+    \coordinate (O) at (2.2857,2.2857);
+    \def\R{2.4244}
+    
+    % \coordinate (B) at (3.4537,0.1612);
+    \coordinate (B) at (2.2857,-0.1387);
+    \coordinate (E) at (1,1);
+    \coordinate (P) at (0,0);
+    
+    \coordinate (PtowardB) at ($(P)!0.3!(B)$);
+    \coordinate (EtowardB)  at ($(E)!0.4!(B)$);
+    
+    \draw[apolcircle] (O) circle (\R);
+    
+    \draw[black, densely dotted] (P) -- (B) node[midway, below] {};
+    \draw[black, densely dotted] (E) -- (B) node[midway, below] {};
+    \draw[black, densely dotted] ($(E)+(0,0)$) -- ($(E)+(2.0,0)$);
+    
+    \node[Pdot,label=below:{$P_1$}] at (P) {};
+    \node[Edot,label=above:{$E_1$}] at (E) {};
+
+    \draw[arrowblue] (P) -- (PtowardB) node[midway, below right] {};
+    \draw[arrowred] (E) -- (EtowardB) node[midway, above] {};
+
+    \draw[<->, black] (P) -- (E) node[midway, above left] {$d_{11}$};
+    
+    % \node[Bstar,label=below:{$B_{11}$}] at (B) {};
+    \node[Bstar,label=below:{$\mathbf{x}_{E_1}(t_1)$}] at (B) {};
+    
+    \draw[red!70, ->] ($(E)+(5mm,0)$) arc (0:-35:5mm) node[midway, above] {$\phi_1$};
+    
+    \draw[black, ->] ([shift={(E)}]-135:5mm) arc[radius=5mm, start angle=-135, end angle= -45] node[midway, below] {$\sigma_{11}$};
+
+    \end{scope}
+
+\end{tikzpicture}
