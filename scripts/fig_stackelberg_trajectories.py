@@ -2,7 +2,7 @@
 
 The initial state is the same as in Fig. 8. The evaders commit to the headings phi* that
 minimize max(V_{S,a}, V_{S,b}), and the pursuers play the best response within the
-restricted class of pursuer responses under the assignment that attains this maximum.
+earliest-capture pursuer class under the assignment that attains this maximum.
 In phase I (solid), the pursuer of the earlier interception heads straight to the
 interception point, and the free pursuer heads to the point that maximizes the phase-II
 value. In phase II (dashed), the remaining pair plays the one-versus-one equilibrium.

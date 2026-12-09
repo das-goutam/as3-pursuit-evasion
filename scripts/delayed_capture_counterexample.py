@@ -2,7 +2,7 @@
 
 This counterexample supports the remark on the restriction of the pursuer responses.
 For the configuration below with nu = 0.7, the Stackelberg headings phi* give the same
-value V_S under both assignments. Within the restricted class of pursuer responses, E2
+value V_S under both assignments. Within the earliest-capture pursuer class, E2
 is captured first under assignment a. If P2 instead delays this capture until P1
 captures E1, the payoff exceeds V_S. The script uses the FINE search settings, runs in
 a few seconds, and writes data/delayed_capture_counterexample.json.

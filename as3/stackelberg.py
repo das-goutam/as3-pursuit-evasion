@@ -132,31 +132,51 @@ def stackelberg_construction(E1, E2, P1, P2, phi, assignment, opts=DEFAULT):
                 capture_point_phase2=B, value=xE[i][1] + value2)
 
 
-def committed_vs_ias(E1, E2, P1, P2, phi, dt=2e-4, max_steps=2_000_000):
+def committed_vs_ias(E1, E2, P1, P2, phi, dt=2e-4, record=False, max_steps=2_000_000):
     """Payoff when the evaders hold the headings phi and the pursuers play the IAS feedback.
 
     Phase I ends at the first capture. The payoff adds the one-versus-one value of the
-    remaining pair, which is the outcome of equilibrium play in phase II.
+    remaining pair, which is the outcome of equilibrium play in phase II. With record
+    set to True, the function also returns the positions at every step, the assignment
+    on each step (0 for a, 1 for b), and the phase-II capture point.
     """
     E1, E2, P1, P2 = (np.array(v, dtype=float) for v in (E1, E2, P1, P2))
     v1, v2 = NU * heading_vector(phi[0]), NU * heading_vector(phi[1])
     tol = 3 * dt
-    for _ in range(max_steps):
+    if record:
+        rec = {"E1": [E1.copy()], "E2": [E2.copy()], "P1": [P1.copy()], "P2": [P2.copy()],
+               "assignment": []}
+    for step in range(max_steps):
         if value_a(E1, E2, P1, P2) >= value_b(E1, E2, P1, P2):
+            k = 0
             dP1, dP2 = unit(capture_point(P1, E1) - P1), unit(capture_point(P2, E2) - P2)
         else:
+            k = 1
             dP2, dP1 = unit(capture_point(P2, E1) - P2), unit(capture_point(P1, E2) - P1)
         E1 = E1 + dt * v1
         E2 = E2 + dt * v2
         P1 = P1 + dt * dP1
         P2 = P2 + dt * dP2
+        if record:
+            for name, v in (("E1", E1), ("E2", E2), ("P1", P1), ("P2", P2)):
+                rec[name].append(v.copy())
+            rec["assignment"].append(k)
         d = pair_distances(E1, E2, P1, P2)
         pair = min(d, key=d.get)
         if d[pair] < tol:
             i, j = pair
             Ec, Eo = (E1, E2) if i == 1 else (E2, E1)
             Po = P2 if j == 1 else P1
-            return Ec[1] + value_1v1(Po, Eo)
+            payoff = Ec[1] + value_1v1(Po, Eo)
+            if not record:
+                return payoff
+            traj = {key: np.array(val) for key, val in rec.items()}
+            traj["t"] = dt * np.arange(len(traj["E1"]))
+            traj["captured_pair"] = np.array(pair)
+            traj["t1"] = (step + 1) * dt
+            traj["capture_point_phase2"] = capture_point(Po, Eo)
+            traj["payoff"] = payoff
+            return payoff, traj
     raise RuntimeError("the committed-heading simulation did not reach a capture")
 
 

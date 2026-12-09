@@ -8,12 +8,12 @@ Goutam Das, Yoonjae Lee, Alexander Von Moll, Dipankar Maity, Michael Dorothy, Ef
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](#quick-start)
 [![Dependencies](https://img.shields.io/badge/needs-NumPy%20%7C%20SciPy%20%7C%20Matplotlib-013243?logo=numpy&logoColor=white)](requirements.txt)
-[![Reproduction](https://img.shields.io/badge/full%20reproduction-about%2030%20s-2ea44f)](#quick-start)
+[![Reproduction](https://img.shields.io/badge/full%20reproduction-about%202%20min-2ea44f)](#quick-start)
 [![Paper](https://img.shields.io/badge/IEEE%20TAC-manuscript-00629B)](#citation)
 
 <img src="docs/images/ias_animation.gif" width="860" alt="Animation of the joint closed loop under the IAS from a state on AS3">
 
-<sub>Two pursuers and two evaders start on the assignment switching singular surface (AS3). Under the instantaneous assignment strategy (IAS), the assignment switches 6519 times before the first capture, and the value rises from 3.3461 to 4.1492.</sub>
+<sub>Two pursuers and two evaders start on the assignment switching singular surface (AS3). Under the instantaneous assignment strategy (IAS), the assignment switches 6519 times before the first capture, and the value rises from 3.3461 to 4.1492. The inset magnifies the zigzag path of E<sub>1</sub> caused by the switching.</sub>
 
 </div>
 
@@ -46,12 +46,41 @@ python3 -m pip install -r requirements.txt
 ./run_all.sh
 ```
 
-`run_all.sh` regenerates all figures, data files, and README images in about 30 seconds.
+`run_all.sh` regenerates all figures, data files, and README images in about 2 minutes.
 
 > [!TIP]
 > `./run_all.sh --study` also reruns the 200-configuration study of the supplementary
 > material, which takes about 9 more minutes. Each script also runs on its own from the
 > repository root, e.g., `python3 scripts/fig_as3_flowfield.py`.
+
+## Simulations
+
+### Sliding on attraction-type AS3
+
+The animation below reproduces the run of Section VIII-A, which starts near an
+attraction-type point of AS3 with $\Delta_S(0) = 0.0331$. The state reaches AS3 at
+$t \approx 0.17$ and slides along it until $L_{f_b}V_a$ reaches zero at $t \approx 1.93$
+(shaded interval). During sliding, the assignment switches so that the fraction of time
+under assignment $a$ follows $\lambda^\star$ in (40), which decreases from 0.29 to 0.04
+instead of staying at 1/2. The inset magnifies the path of $E_2$, whose headings under
+the two assignments differ the most.
+
+<p align="center">
+<img src="docs/images/sliding_animation.gif" width="860" alt="Animation of the sliding run of Section VIII-A">
+</p>
+
+### Switching versus commitment
+
+Both runs below start from the symmetric state on AS3 with $x_{E_2} = 2$, and the pursuers
+follow the IAS in both. When the evaders also follow the IAS (left), the assignment
+switches at every other step, and the payoff is 4.1492, which exceeds
+$V_\mathrm{FA} = 3.3461$. When the evaders hold the Stackelberg headings
+$`\boldsymbol{\phi}^* = (-\pi/2, -\pi/2)`$ (right), the pursuers keep assignment $a$
+without switching, and the payoff is 3.8510.
+
+<p align="center">
+<img src="docs/images/comparison_animation.gif" width="860" alt="Animation of the IAS run next to the run with the Stackelberg headings">
+</p>
 
 ## Figure gallery
 
@@ -103,6 +132,32 @@ it can replace the corresponding file directly.
 > as TrueType fonts, so the PDF files contain no Type 3 fonts. Figs. 1, 3, 6, and 7 are
 > schematics drawn in TikZ and are not part of this repository.
 
+## Equations used in the code
+
+The table below lists the equations of the paper that the code evaluates, together with
+the functions that implement them. Equation numbers follow the current manuscript.
+
+| Quantity | Equation | Paper | Code |
+|---|---|:---:|---|
+| Dynamics | $`\dot{\mathbf{x}}_{E_i} = \nu\,\mathbf{v}_{E_i}`$, $`\dot{\mathbf{x}}_{P_j} = \mathbf{v}_{P_j}`$, $`\Vert\mathbf{v}\Vert \le 1`$ | (1) | forward Euler in `closed_loop.py`, `stackelberg.py`, `lie.py` |
+| Payoff | $`J = \sum_{i \in \mathcal{I}} y_{E_i}(t_f^i)`$ | (4) | returned by every simulation |
+| Apollonius circle | $`\mathbf{x}_{C_{ij}} = \alpha\mathbf{x}_{E_i} - \beta\mathbf{x}_{P_j}`$, $`r_{C_{ij}} = \gamma\, d_{ij}`$, with $`\alpha = \tfrac{1}{1-\nu^2}`$, $`\beta = \nu^2\alpha`$, $`\gamma = \nu\alpha`$ | (7) | `model.apollonius` |
+| One-versus-one equilibrium | $`\mathbf{v}^*_{E_i} = \hat{\mathbf{x}}_{B_{ij}/E_i}`$, $`\mathbf{v}^*_{P_j} = \hat{\mathbf{x}}_{B_{ij}/P_j}`$, $`\mathbf{x}_{B_{ij}} = \mathbf{x}_{C_{ij}} - r_{C_{ij}}\mathbf{e}_y`$ | (8) | `model.capture_point`, `model.assignment_headings` |
+| One-versus-one value | $`V_\mathrm{1v1}(\mathbf{x}_{P_j}, \mathbf{x}_{E_i}) = \alpha\, y_{E_i} - \beta\, y_{P_j} - \gamma\, d_{ij}`$ | (9) | `model.value_1v1` |
+| Fixed-assignment values | $`V_a = V_\mathrm{1v1}(\mathbf{x}_{P_1}, \mathbf{x}_{E_1}) + V_\mathrm{1v1}(\mathbf{x}_{P_2}, \mathbf{x}_{E_2})`$, $`V_b = V_\mathrm{1v1}(\mathbf{x}_{P_1}, \mathbf{x}_{E_2}) + V_\mathrm{1v1}(\mathbf{x}_{P_2}, \mathbf{x}_{E_1})`$ | (15) | `model.value_a`, `model.value_b` |
+| Fixed-assignment value | $`V_\mathrm{FA} = V_{\max}(\mathbf{z}_0) = \max\{V_a(\mathbf{z}_0), V_b(\mathbf{z}_0)\}`$ | (18) | `model.value_max` |
+| IAS | $`k^*(t) \in \arg\max_{k \in \{a, b\}} V_k(\mathbf{z}(t))`$ | (19) | `closed_loop.ias_closed_loop` |
+| AS3 | $`V_a - V_b = -\gamma\,\Delta_S`$, with $`\Delta_S = d_{11} + d_{22} - d_{21} - d_{12} = 0`$ on AS3 | (22), (23) | `model.delta_s` |
+| Normal rates | $`\dot{\Delta}_S^{(a)} = \tfrac{1}{\gamma} L_{f_a}V_b`$, $`\dot{\Delta}_S^{(b)} = -\tfrac{1}{\gamma} L_{f_b}V_a`$ | (37) | `lie.normal_rates`, `lie.as3_type` |
+| Sliding vector field | $`f_\mathrm{sl} = \lambda^\star f_a + (1 - \lambda^\star) f_b`$, with $`\lambda^\star = \tfrac{n \cdot f_b}{n \cdot f_b - n \cdot f_a} = \tfrac{L_{f_b}V_a}{L_{f_a}V_b + L_{f_b}V_a}`$ | (39), (40) | `lie.vector_field`, `lie.sliding_fraction` |
+| Sliding rate | $`\dot{V}_{\max}\big\vert_\mathrm{slide} = \tfrac{L_{f_a}V_b\, L_{f_b}V_a}{L_{f_a}V_b + L_{f_b}V_a}`$ | (47) | `lie.sliding_rate` |
+| Closed-form Lie derivatives | $`L_{f_b}V_a = \gamma\left(\tfrac{N_1}{D_{12}} + \tfrac{N_2}{D_{21}}\right)`$, $`L_{f_a}V_b = \gamma\left(\tfrac{N_3}{D_{11}} + \tfrac{N_4}{D_{22}}\right)`$ | supplement | `lie.lie_derivatives` |
+| Phase decomposition | $`J = \mathbf{x}_{E_i}(t_1) \cdot \mathbf{e}_y + V_\mathrm{1v1}\big(\mathbf{x}_{P_j}(t_1), \mathbf{x}_{E_j}(t_1)\big)`$ | (52) | `closed_loop.py`, `stackelberg.py` |
+| Interception time | $`t_1^{(i)} = d_{ii}\left(-\gamma\cos\sigma_{ii} + \sqrt{\gamma^2\cos^2\sigma_{ii} + \alpha}\right)`$ | (53), (56) | `stackelberg.interception_time` |
+| Phase-II value | $`W_\mathrm{II} = \max_{\phi_{P_j}} V_\mathrm{1v1}\big(\mathbf{x}_{P_j}(0) + t_1\hat{\mathbf{v}}_{\phi_{P_j}},\, \mathbf{x}_{E_j}(t_1)\big)`$ | (63) | `stackelberg.phase2_best` |
+| Stackelberg headings | $`V_{\mathrm{S},k} = W_\mathrm{I}^k + W_\mathrm{II}^k`$, $`\boldsymbol{\phi}^* = \arg\min_{\boldsymbol{\phi}} \max\{V_{\mathrm{S},a}, V_{\mathrm{S},b}\}`$ | (58), (63), (67) | `stackelberg.vs_assignment`, `stackelberg.stackelberg_headings` |
+| Delayed capture | both captures at a common time $T$, admissible when $`\Vert\mathbf{x}_{E_i}(T) - \mathbf{x}_{P_j}(0)\Vert \le T`$ for both pairs | supplement | `stackelberg.best_delayed_capture` |
+
 ## Reproducing the paper
 
 | Paper item | Script | Output | Time |
@@ -117,7 +172,7 @@ it can replace the corresponding file directly.
 | Fig. 10, payoff plot | [`fig_payoff_comparison.py`](scripts/fig_payoff_comparison.py) | `figures/generated/Comparison_Updated.pdf` | 1 s |
 | Supplement, delayed-capture counterexample | [`delayed_capture_counterexample.py`](scripts/delayed_capture_counterexample.py) | `data/delayed_capture_counterexample.json` | 3 s |
 | Supplement, 200 random configurations | [`delayed_capture_study.py`](scripts/delayed_capture_study.py) | `data/delayed_capture_study.csv` | 9 min |
-| README images | [`make_readme_media.py`](scripts/make_readme_media.py) | `docs/images/` | 25 s |
+| README images and animations | [`make_readme_media.py`](scripts/make_readme_media.py) | `docs/images/` | 70 s |
 
 <details>
 <summary><b>Expected output of every script</b></summary>

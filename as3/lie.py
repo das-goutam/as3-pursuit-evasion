@@ -105,16 +105,19 @@ def sliding_rate(LfaVb, LfbVa):
     return LfaVb * LfbVa / (LfaVb + LfbVa)
 
 
-def simulate_switching(z0, dt, delta, T, lie="closed"):
+def simulate_switching(z0, dt, delta, T, lie="closed", record_state=False):
     """Joint closed loop with the IAS switching threshold delta, recorded every step.
 
     Returns arrays t, ds (Delta_S), La (L_{f_a}V_b), Lb (L_{f_b}V_a), vmax and
-    mode (1 under assignment a, 0 under b). The run stops at time T.
+    mode (1 under assignment a, 0 under b), and the state z when record_state is True.
+    The run stops at time T.
     """
     lie_fn = lie_derivatives if lie == "closed" else lie_derivatives_fd
     z = np.array(z0, dtype=float)
     k = "a" if _Va(z) >= _Vb(z) else "b"
     rec = {key: [] for key in ("t", "ds", "La", "Lb", "vmax", "mode")}
+    if record_state:
+        rec["z"] = []
     for s in range(int(round(T / dt))):
         va, vb = _Va(z), _Vb(z)
         if k == "a" and vb > va + delta:
@@ -128,5 +131,7 @@ def simulate_switching(z0, dt, delta, T, lie="closed"):
         rec["Lb"].append(Lb)
         rec["vmax"].append(max(va, vb))
         rec["mode"].append(1 if k == "a" else 0)
+        if record_state:
+            rec["z"].append(z.copy())
         z = z + dt * vector_field(z, k)
     return {key: np.array(v) for key, v in rec.items()}
