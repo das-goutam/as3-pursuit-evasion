@@ -84,6 +84,26 @@ def delta_s_grid(XE2, YE2, E1, P1, P2):
     return d11 + dist(XE2, YE2, P2) - d12 - dist(XE2, YE2, P1)
 
 
+def as3_slice(E1, P1, P2, s_max=4.0, n=400):
+    """Positions of E2 with Delta_S = 0 when E1, P1 and P2 are fixed.
+
+    The condition is ||x - P2|| - ||x - P1|| = d12 - d11, so the slice is one branch of
+    a hyperbola with foci P1 and P2. The state lies on AS3 if and only if E2 lies on
+    this curve. Returns n points of the branch, or an empty array if it does not exist.
+    """
+    E1, P1, P2 = (np.asarray(v, float) for v in (E1, P1, P2))
+    c = np.linalg.norm(E1 - P2) - np.linalg.norm(E1 - P1)
+    f, a = np.linalg.norm(P2 - P1) / 2, abs(c) / 2
+    if a >= f:
+        return np.empty((0, 2))
+    b = np.sqrt(f**2 - a**2)
+    eu = (P2 - P1) / (2 * f)
+    ev = np.array([-eu[1], eu[0]])
+    s = np.linspace(-s_max, s_max, n)
+    u, v = -np.sign(c) * a * np.cosh(s), b * np.sinh(s)
+    return (P1 + P2) / 2 + u[:, None] * eu + v[:, None] * ev
+
+
 def assignment_headings(E1, E2, P1, P2, assignment):
     """Unit headings (E1, E2, P1, P2) when every pair plays its one-versus-one equilibrium.
 

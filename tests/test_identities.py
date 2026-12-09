@@ -8,7 +8,7 @@ import numpy as np  # noqa: E402
 
 from as3.configs import sweep_state  # noqa: E402
 from as3.lie import lie_derivatives, lie_derivatives_fd  # noqa: E402
-from as3.model import GAMMA, delta_s, unpack, value_a, value_b  # noqa: E402
+from as3.model import GAMMA, as3_slice, delta_s, unpack, value_a, value_b  # noqa: E402
 
 RNG = np.random.default_rng(0)
 STATES = [RNG.uniform(-4, 4, 8) for _ in range(100)]
@@ -27,6 +27,14 @@ def test_closed_form_lie_derivatives():
     for z in STATES:
         closed, fd = np.array(lie_derivatives(z)), np.array(lie_derivatives_fd(z))
         assert np.max(np.abs(closed - fd)) < 1e-6 * max(1.0, np.max(np.abs(fd)))
+
+
+def test_as3_slice():
+    """Every point of the AS3 slice satisfies Delta_S = 0."""
+    for z in STATES[:20]:
+        E1, _, P1, P2 = unpack(z)
+        for E2 in as3_slice(E1, P1, P2, n=50):
+            assert abs(delta_s(E1, E2, P1, P2)) < 1e-9
 
 
 def test_sweep_start_is_on_as3():

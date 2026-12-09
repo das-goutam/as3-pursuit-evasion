@@ -8,12 +8,12 @@ Goutam Das, Yoonjae Lee, Alexander Von Moll, Dipankar Maity, Michael Dorothy, Ef
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](#quick-start)
 [![Dependencies](https://img.shields.io/badge/needs-NumPy%20%7C%20SciPy%20%7C%20Matplotlib-013243?logo=numpy&logoColor=white)](requirements.txt)
-[![Reproduction](https://img.shields.io/badge/full%20reproduction-about%202%20min-2ea44f)](#quick-start)
+[![Reproduction](https://img.shields.io/badge/full%20reproduction-about%204%20min-2ea44f)](#quick-start)
 [![Paper](https://img.shields.io/badge/IEEE%20TAC-manuscript-00629B)](#citation)
 
 <img src="docs/images/ias_animation.gif" width="860" alt="Animation of the joint closed loop under the IAS from a state on AS3">
 
-<sub>Two pursuers and two evaders start on the assignment switching singular surface (AS3). Under the instantaneous assignment strategy (IAS), the assignment switches 6519 times before the first capture, and the value rises from 3.3461 to 4.1492. The inset magnifies the zigzag path of E<sub>1</sub> caused by the switching.</sub>
+<sub>Two pursuers and two evaders start on the assignment switching singular surface (AS3). Under the instantaneous assignment strategy (IAS), the assignment switches 6519 times before the first capture, and the value rises from 3.3461 to 4.1492. The circles are the Apollonius circles of both assignments, the stars are their capture points, the colored curve is the AS3 slice through E<sub>2</sub>, and the inset magnifies the zigzag path of E<sub>1</sub> caused by the switching.</sub>
 
 </div>
 
@@ -46,7 +46,7 @@ python3 -m pip install -r requirements.txt
 ./run_all.sh
 ```
 
-`run_all.sh` regenerates all figures, data files, and README images in about 2 minutes.
+`run_all.sh` regenerates all figures, data files, and README images in about 4 minutes.
 
 > [!TIP]
 > `./run_all.sh --study` also reruns the 200-configuration study of the supplementary
@@ -54,6 +54,28 @@ python3 -m pip install -r requirements.txt
 > repository root, e.g., `python3 scripts/fig_as3_flowfield.py`.
 
 ## Simulations
+
+In every animation, the solid blue and dashed red circles are the Apollonius circles (AC)
+of assignments $a$ and $b$, and the stars mark their capture points $B_{ij}$, i.e., the
+lowest points of the ACs, toward which the agents of each pair head. The colored curve is
+the AS3 slice, i.e., the set of positions of $E_2$ with $\Delta_S = 0$ when $E_1$, $P_1$,
+and $P_2$ are held at their current positions, colored by its local type (attraction,
+transition, or divergence). The state lies on AS3 if and only if $E_2$ lies on this curve.
+
+### Three types of AS3
+
+The animation below starts three runs of the joint closed loop from the configuration of
+Figs. 2 and 4, where $E_2$ is placed in $\mathcal{D}_b$ next to an attraction-,
+transition-, and divergence-type point of AS3 (see Figs. 3 and 4 of the paper). Near the
+attraction-type point, both vector fields point toward AS3, and thus the state reaches AS3
+and slides along it with rapid switching. Near the transition-type point, both vector
+fields point toward $\mathcal{D}_a$, and the state crosses AS3 with a single switch. Near
+the divergence-type point, both vector fields point away from AS3, and the state moves
+away from it without switching.
+
+<p align="center">
+<img src="docs/images/as3_types_animation.gif" width="900" alt="Animation of three runs that start next to the three types of AS3">
+</p>
 
 ### Sliding on attraction-type AS3
 
@@ -148,6 +170,7 @@ the functions that implement them. Equation numbers follow the current manuscrip
 | Fixed-assignment value | $`V_\mathrm{FA} = V_{\max}(\mathbf{z}_0) = \max\{V_a(\mathbf{z}_0), V_b(\mathbf{z}_0)\}`$ | (18) | `model.value_max` |
 | IAS | $`k^*(t) \in \arg\max_{k \in \{a, b\}} V_k(\mathbf{z}(t))`$ | (19) | `closed_loop.ias_closed_loop` |
 | AS3 | $`V_a - V_b = -\gamma\,\Delta_S`$, with $`\Delta_S = d_{11} + d_{22} - d_{21} - d_{12} = 0`$ on AS3 | (22), (23) | `model.delta_s` |
+| AS3 slice in the animations | $`\Vert\mathbf{x}_{E_2} - \mathbf{x}_{P_2}\Vert - \Vert\mathbf{x}_{E_2} - \mathbf{x}_{P_1}\Vert = d_{12} - d_{11}`$ with $E_1$, $P_1$, $P_2$ fixed, i.e., one branch of a hyperbola with foci $P_1$ and $P_2$ | (23) | `model.as3_slice` |
 | Normal rates | $`\dot{\Delta}_S^{(a)} = \tfrac{1}{\gamma} L_{f_a}V_b`$, $`\dot{\Delta}_S^{(b)} = -\tfrac{1}{\gamma} L_{f_b}V_a`$ | (37) | `lie.normal_rates`, `lie.as3_type` |
 | Sliding vector field | $`f_\mathrm{sl} = \lambda^\star f_a + (1 - \lambda^\star) f_b`$, with $`\lambda^\star = \tfrac{n \cdot f_b}{n \cdot f_b - n \cdot f_a} = \tfrac{L_{f_b}V_a}{L_{f_a}V_b + L_{f_b}V_a}`$ | (39), (40) | `lie.vector_field`, `lie.sliding_fraction` |
 | Sliding rate | $`\dot{V}_{\max}\big\vert_\mathrm{slide} = \tfrac{L_{f_a}V_b\, L_{f_b}V_a}{L_{f_a}V_b + L_{f_b}V_a}`$ | (47) | `lie.sliding_rate` |
@@ -172,7 +195,7 @@ the functions that implement them. Equation numbers follow the current manuscrip
 | Fig. 10, payoff plot | [`fig_payoff_comparison.py`](scripts/fig_payoff_comparison.py) | `figures/generated/Comparison_Updated.pdf` | 1 s |
 | Supplement, delayed-capture counterexample | [`delayed_capture_counterexample.py`](scripts/delayed_capture_counterexample.py) | `data/delayed_capture_counterexample.json` | 3 s |
 | Supplement, 200 random configurations | [`delayed_capture_study.py`](scripts/delayed_capture_study.py) | `data/delayed_capture_study.csv` | 9 min |
-| README images and animations | [`make_readme_media.py`](scripts/make_readme_media.py) | `docs/images/` | 70 s |
+| README images and animations | [`make_readme_media.py`](scripts/make_readme_media.py) | `docs/images/` | 3 min |
 
 <details>
 <summary><b>Expected output of every script</b></summary>
