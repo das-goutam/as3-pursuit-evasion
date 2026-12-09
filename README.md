@@ -9,7 +9,7 @@ Goutam Das, Yoonjae Lee, Alexander Von Moll, Dipankar Maity, Michael Dorothy, Ef
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](#quick-start)
 [![Dependencies](https://img.shields.io/badge/needs-NumPy%20%7C%20SciPy%20%7C%20Matplotlib-013243?logo=numpy&logoColor=white)](requirements.txt)
 [![Reproduction](https://img.shields.io/badge/full%20reproduction-about%204%20min-2ea44f)](#quick-start)
-[![Paper](https://img.shields.io/badge/IEEE%20TAC-manuscript-00629B)](#citation)
+[![Paper](https://img.shields.io/badge/paper-manuscript-00629B)](#citation)
 
 <img src="docs/images/ias_animation.gif" width="860" alt="Animation of the joint closed loop under the IAS from a state on AS3">
 
@@ -346,12 +346,11 @@ run_all.sh           regenerates all figures, data files, and README images
 ## Citation
 
 ```bibtex
-@article{das_as3,
-  author  = {Das, Goutam and Lee, Yoonjae and Von Moll, Alexander and Maity, Dipankar and
-             Dorothy, Michael and Bakolas, Efstathios and Shishika, Daigo},
-  title   = {Dynamic Assignment Switching and Singular Surfaces in Multi-Agent
-             Pursuit-Evasion Games},
-  journal = {IEEE Transactions on Automatic Control},
-  note    = {Manuscript}
+@misc{das_as3,
+  author = {Das, Goutam and Lee, Yoonjae and Von Moll, Alexander and Maity, Dipankar and
+            Dorothy, Michael and Bakolas, Efstathios and Shishika, Daigo},
+  title  = {Dynamic Assignment Switching and Singular Surfaces in Multi-Agent
+            Pursuit-Evasion Games},
+  note   = {Manuscript}
 }
 ```
