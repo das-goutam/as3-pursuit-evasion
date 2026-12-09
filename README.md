@@ -13,7 +13,7 @@ Goutam Das, Yoonjae Lee, Alexander Von Moll, Dipankar Maity, Michael Dorothy, Ef
 
 <img src="docs/images/ias_animation.gif" width="860" alt="Animation of the joint closed loop under the IAS from a state on AS3">
 
-<sub>Two pursuers and two evaders start on the assignment switching singular surface (AS3). Under the instantaneous assignment strategy (IAS), the assignment switches 6519 times before the first capture, and the value rises from 3.3461 to 4.1492. The circles are the Apollonius circles of both assignments, the stars are their capture points, the colored curve is the AS3 slice through E<sub>2</sub>, and the inset magnifies the zigzag path of E<sub>1</sub> caused by the switching.</sub>
+<sub>Two pursuers and two evaders start on the assignment switching singular surface (AS3) and follow the instantaneous assignment strategy (IAS). The assignment switches 6519 times before the first capture, and the value increases from 3.3461 to 4.1492. The inset shows the path of E<sub>1</sub>.</sub>
 
 </div>
 
@@ -32,9 +32,9 @@ fixed-assignment value, i.e., $\Delta_S = d_{11} + d_{22} - d_{12} - d_{21} = 0$
 
 | Result | Value |
 |---|---|
-| Value under the IAS from AS3 ($x_{E_2} = 2$) | rises from $V_\mathrm{FA} = 3.3461$ to $4.1492$ |
+| Payoff of the joint closed loop from AS3 ($x_{E_2} = 2$) | $4.1492$, with $V_\mathrm{FA} = 3.3461$ |
 | Stackelberg bound at the same state | $`V_\mathrm{S}(\mathbf{z}_0) = 3.9408`$ |
-| Closed-form sliding rate versus simulation | mean relative error of $0.32\%$ |
+| Error of the closed-form sliding rate | $0.32\%$ (mean relative error) |
 | Delayed capture above $`V_\mathrm{S}(\mathbf{z}_0)`$ | $3$ of $200$ random configurations |
 
 ## Quick start
@@ -55,23 +55,19 @@ python3 -m pip install -r requirements.txt
 
 ## Simulations
 
-In every animation, the solid blue and dashed red circles are the Apollonius circles (AC)
-of assignments $a$ and $b$, and the stars mark their capture points $B_{ij}$, i.e., the
-lowest points of the ACs, toward which the agents of each pair head. The colored curve is
-the AS3 slice, i.e., the set of positions of $E_2$ with $\Delta_S = 0$ when $E_1$, $P_1$,
-and $P_2$ are held at their current positions, colored by its local type (attraction,
-transition, or divergence). The state lies on AS3 if and only if $E_2$ lies on this curve.
+In each animation, the solid blue and dashed red circles are the Apollonius circles (AC)
+of assignments $a$ and $b$, and the stars are their capture points $B_{ij}$. The colored
+curve is the set of positions of $E_2$ with $\Delta_S = 0$ when $E_1$, $P_1$, and $P_2$
+are fixed at their current positions, and its color shows the local type of AS3. The
+state is on AS3 when $E_2$ is on this curve.
 
 ### Three types of AS3
 
-The animation below starts three runs of the joint closed loop from the configuration of
-Figs. 2 and 4, where $E_2$ is placed in $\mathcal{D}_b$ next to an attraction-,
-transition-, and divergence-type point of AS3 (see Figs. 3 and 4 of the paper). Near the
-attraction-type point, both vector fields point toward AS3, and thus the state reaches AS3
-and slides along it with rapid switching. Near the transition-type point, both vector
-fields point toward $\mathcal{D}_a$, and the state crosses AS3 with a single switch. Near
-the divergence-type point, both vector fields point away from AS3, and the state moves
-away from it without switching.
+The three runs start from the configuration of Figs. 2 and 4, with $E_2$ placed in
+$\mathcal{D}_b$ next to an attraction-, transition-, and divergence-type point of AS3
+(see Figs. 3 and 4 of the paper). In the first run, the state reaches AS3 and slides along
+it. In the second run, the state crosses AS3 with one switch. In the third run, the state
+moves away from AS3 without switching.
 
 <p align="center">
 <img src="docs/images/as3_types_animation.gif" width="900" alt="Animation of three runs that start next to the three types of AS3">
@@ -79,26 +75,22 @@ away from it without switching.
 
 ### Sliding on attraction-type AS3
 
-The animation below reproduces the run of Section VIII-A, which starts near an
-attraction-type point of AS3 with $\Delta_S(0) = 0.0331$. The state reaches AS3 at
-$t \approx 0.17$ and slides along it until $L_{f_b}V_a$ reaches zero at $t \approx 1.93$
-(shaded interval). During sliding, the assignment switches so that the fraction of time
-under assignment $a$ follows $\lambda^\star$ in (40), which decreases from 0.29 to 0.04
-instead of staying at 1/2. The inset magnifies the path of $E_2$, whose headings under
-the two assignments differ the most.
+This is the run of Section VIII-A. The state reaches AS3 at $t = 0.17$ and slides along it
+until $t = 1.93$, when $L_{f_b}V_a$ becomes zero (shaded interval). During sliding, the
+fraction of time under assignment $a$ follows $\lambda^\star$ in (40), which decreases
+from 0.29 to 0.04. The inset shows the path of $E_2$.
 
 <p align="center">
 <img src="docs/images/sliding_animation.gif" width="860" alt="Animation of the sliding run of Section VIII-A">
 </p>
 
-### Switching versus commitment
+### Comparison with the Stackelberg evader strategy
 
-Both runs below start from the symmetric state on AS3 with $x_{E_2} = 2$, and the pursuers
-follow the IAS in both. When the evaders also follow the IAS (left), the assignment
-switches at every other step, and the payoff is 4.1492, which exceeds
-$V_\mathrm{FA} = 3.3461$. When the evaders hold the Stackelberg headings
-$`\boldsymbol{\phi}^* = (-\pi/2, -\pi/2)`$ (right), the pursuers keep assignment $a$
-without switching, and the payoff is 3.8510.
+Both runs start from the same state on AS3 with $x_{E_2} = 2$, and the pursuers use the
+IAS in both runs. When the evaders also use the IAS (left), the assignment switches every
+other step, and the payoff is 4.1492. When the evaders use the Stackelberg headings
+$`\boldsymbol{\phi}^* = (-\pi/2, -\pi/2)`$ (right), the assignment does not switch, and
+the payoff is 3.8510.
 
 <p align="center">
 <img src="docs/images/comparison_animation.gif" width="860" alt="Animation of the IAS run next to the run with the Stackelberg headings">

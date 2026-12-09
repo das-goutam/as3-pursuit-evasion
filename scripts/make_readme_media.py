@@ -226,7 +226,7 @@ def ias_animation():
     fig.subplots_adjust(left=0.06, right=0.98, bottom=0.12, top=0.79, wspace=0.28)
     fig.legend(handles=legend_handles(), loc="upper center", ncol=4,
                fontsize=9.5, frameon=False, bbox_to_anchor=(0.5, 1.0), handlelength=1.6, columnspacing=1.2)
-    arena = Arena(ax, tr, (-1, 5), (-1, 6), label_offset=IAS_OFFSET, title="Joint closed loop under the IAS")
+    arena = Arena(ax, tr, (-1, 5), (-1, 6), label_offset=IAS_OFFSET, title="Trajectories under the IAS")
     zoom = ZoomInset(ax, tr, "E1", [-0.85, 2.2, 1.6, 1.6], tr["assignment"])
     info = info_box(ax)
 
@@ -235,15 +235,14 @@ def ias_animation():
     bx.text(0.05, V_FA - 0.06, r"$V_{\mathrm{FA}} = %.4f$" % V_FA, color="0.35", fontsize=11, va="top")
     bx.axhline(tr["payoff"], color=P1_COLOR, ls=":", lw=1.0)
     bx.text(0.05, tr["payoff"] + 0.03, r"payoff $= %.4f$" % tr["payoff"], color=P1_COLOR, fontsize=11)
-    curve, = bx.plot([], [], color=P1_COLOR, lw=2.2, label=r"$V_{\max}(\mathbf{z}(t))$")
+    curve, = bx.plot([], [], color=P1_COLOR, lw=2.2)
     head, = bx.plot([], [], "o", ms=7, color=P1_COLOR)
     bx.set_xlim(0, t[-1] * 1.03)
     bx.set_ylim(V_FA - 0.25, tr["payoff"] + 0.2)
     bx.set_xlabel(r"$t$")
-    bx.set_ylabel("Value")
+    bx.set_ylabel(r"$V_{\max}$")
     bx.grid(True, color="0.92", lw=0.5)
-    bx.legend(loc="lower right", fontsize=10, framealpha=0.95, edgecolor="0.7")
-    bx.set_title(r"$V_{\max}$ rises above $V_{\mathrm{FA}}$ along AS3", fontsize=12)
+    bx.set_title(r"$V_{\max}(\mathbf{z}(t))$ along the trajectory", fontsize=12)
 
     def draw(k):
         arena.update(k)
@@ -279,7 +278,7 @@ def sliding_animation():
     bx, cx = fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, 1])
     offset = {n: np.array([0.15, 0.1]) for n in COLORS}
     arena = Arena(ax, tr, (-3.7, 2.4), (-2.6, 5.9), label_offset=offset,
-                  title="Sliding on attraction-type AS3")
+                  title="Trajectories near attraction-type AS3")
     zoom = ZoomInset(ax, tr, "E2", [0.0, 2.6, 2.2, 1.9], d["mode"])
     info = info_box(ax)
     for a in (bx, cx):
@@ -290,15 +289,15 @@ def sliding_animation():
     ds_line, = bx.plot([], [], color=P1_COLOR, lw=2.0)
     bx.set_ylim(-0.01, 0.036)
     bx.set_ylabel(r"$\Delta_S$")
-    bx.set_title(r"$\Delta_S$ stays at zero while the state slides on AS3", fontsize=11)
+    bx.set_title(r"$\Delta_S$ along the trajectory", fontsize=11)
     bx.text(0.5 * (t[i_on] + t[i_off]), 0.028, "sliding", ha="center", color="0.4", fontsize=10)
     lam_line, = cx.plot([], [], color="k", lw=1.6, ls="--", label=r"$\lambda^\star(\mathbf{z})$")
-    frac_line, = cx.plot([], [], color=E1_COLOR, lw=2.0, label="time fraction under $a$")
+    frac_line, = cx.plot([], [], color=E1_COLOR, lw=2.0, label="simulation")
     cx.set_ylim(-0.05, 1.05)
     cx.set_xlabel(r"$t$")
     cx.set_ylabel("fraction")
     cx.legend(loc="upper right", fontsize=9, framealpha=0.95, edgecolor="0.7")
-    cx.set_title(r"The switching follows $\lambda^\star$, not $1/2$", fontsize=11)
+    cx.set_title(r"Time fraction under assignment $a$", fontsize=11)
 
     def draw(k):
         arena.update(k)
@@ -324,11 +323,11 @@ def comparison_animation():
     use_paper_style(11)
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 5.0))
     fig.subplots_adjust(left=0.06, right=0.98, bottom=0.11, top=0.74, wspace=0.18)
-    fig.suptitle("Pursuers follow the IAS in both runs, from the same state on AS3", fontsize=12, y=0.995)
+    fig.suptitle(r"Pursuers use the IAS from the same state on AS3 ($x_{E_2} = 2$)", fontsize=12, y=0.995)
     fig.legend(handles=legend_handles(), loc="upper center", ncol=4, fontsize=9.5, frameon=False,
                bbox_to_anchor=(0.5, 0.94), handlelength=1.6, columnspacing=1.2)
     offset_right = dict(IAS_OFFSET, P2=np.array([0.15, 0.05]), E1=np.array([0.15, -0.3]))
-    titles = ("Both teams follow the IAS", "Evaders hold the Stackelberg headings")
+    titles = ("Evaders use the IAS", "Evaders use the Stackelberg strategy")
     arenas = [Arena(a, r, (-1, 5), (-1, 6), label_offset=o, title=s)
               for a, r, o, s in zip(axes, runs, (IAS_OFFSET, offset_right), titles)]
     zoom = ZoomInset(axes[0], left, "E1", [-0.85, 2.2, 1.6, 1.6], left["assignment"])
@@ -357,14 +356,12 @@ def as3_types_animation(T=1.0):
     paths = [state_paths(r["z"]) for r in runs]
     sw = [np.concatenate([[0], np.cumsum(np.abs(np.diff(r["mode"])))]) for r in runs]
     t = runs[0]["t"]
-    behavior = {"attraction": "slides along AS3", "transition": "crosses AS3 once",
-                "divergence": "moves away from AS3"}
 
     use_paper_style(10)
     fig = plt.figure(figsize=(9.6, 6.4))
     gs = fig.add_gridspec(2, 3, height_ratios=[2.4, 1], hspace=0.42, wspace=0.3,
                           left=0.06, right=0.985, bottom=0.08, top=0.85)
-    fig.suptitle("Local behavior of the joint closed loop near the three types of AS3", fontsize=12, y=0.995)
+    fig.suptitle("Trajectories near the three types of AS3", fontsize=12, y=0.995)
     fig.legend(handles=legend_handles(circles=False), loc="upper center", ncol=5, fontsize=9.5,
                frameon=False, bbox_to_anchor=(0.5, 0.955), handlelength=1.6, columnspacing=1.2)
     offset = dict(P1=np.array([-0.6, 0.05]), P2=np.array([0.2, -0.45]),
@@ -373,7 +370,7 @@ def as3_types_animation(T=1.0):
     for j, (k, tr, r) in enumerate(zip(kinds, paths, runs)):
         ax = fig.add_subplot(gs[0, j])
         arenas.append(Arena(ax, tr, (-2, 6), (-2, 7), circles=False, label_offset=offset,
-                            title="Start next to %s-type AS3" % k))
+                            title="%s type" % k.capitalize()))
         infos.append(info_box(ax, top=True))
         bx = fig.add_subplot(gs[1, j])
         bx.axhline(0, color="0.4", lw=0.8)
@@ -386,7 +383,6 @@ def as3_types_animation(T=1.0):
         bx.grid(True, color="0.92", lw=0.5)
         bx.set_xlabel(r"$t$")
         bx.set_ylabel(r"$\Delta_S$")
-        bx.set_title("The state %s" % behavior[k], fontsize=10.5)
 
     def draw(i):
         for j, (arena, r) in enumerate(zip(arenas, runs)):
